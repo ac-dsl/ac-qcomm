@@ -1,0 +1,29 @@
+name = "ACQComm"
+version = "0.1.0"
+defaultTargets = ["ACQComm"]
+testDriver = "ACQComm"
+lintDriver = "batteries/runLinter"
+
+# Local development: share ac-core's built dependencies (Mathlib) instead of rebuilding them.
+packagesDir = "../ac-core/.lake/packages"
+
+# Quantum communication primitives (Quantum One-Time Pad & Quantum Teleportation),
+# built on ac-std and ac-quantum.
+[[require]]
+name = "ACStd"
+path = "../ac-std"
+
+[[require]]
+name = "ACQuantum"
+path = "../ac-quantum"
+
+[[require]]
+name = "ACClassical"
+path = "../ac-classical"
+
+[[require]]
+name = "ACLang"
+path = "../ac-lang"
+
+[[lean_lib]]
+name = "ACQComm"
